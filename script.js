@@ -237,7 +237,7 @@ if (postForm) {
 // SUPABASE CONNECTION
 
 const SUPABASE_URL = "https://nhgbitpdcrfbsnnkgpmp.supabase.co";
-const SUPABASE_KEY = "YOUR_PUBLISHABLE_KEY";
+const SUPABASE_KEY = sb_publishable_XYRXGEZY5oYWFghMZ84iZA_2HcItzb_
 
 const supabaseClient = supabase.createClient(
   SUPABASE_URL,
