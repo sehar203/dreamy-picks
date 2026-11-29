@@ -196,3 +196,13 @@ if (shareButton) {
     }
   });
 }
+// Dreamy Picks Login Demo
+const loginForm = document.getElementById("loginForm");
+
+if (loginForm) {
+  loginForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+    alert("Welcome to Dreamy Picks ♡ Login demo is working!");
+    loginForm.reset();
+  });
+}
