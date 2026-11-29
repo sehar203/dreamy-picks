@@ -218,3 +218,19 @@ if (signupForm) {
     signupForm.reset();
   });
 }
+// CREATE POST DEMO
+
+const postForm = document.getElementById("postForm");
+
+if (postForm) {
+  postForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const title = document.getElementById("postTitle").value;
+    const description = document.getElementById("postDescription").value;
+
+    alert("Your post is ready: " + title + " ♡");
+
+    postForm.reset();
+  });
+}
