@@ -274,5 +274,24 @@ async function loadPosts() {
 
   console.log("Posts from database:", data);
 }
+const postsContainer = document.getElementById("databasePosts");
 
+if (postsContainer) {
+  postsContainer.innerHTML = "";
+
+  data.forEach(post => {
+    const postCard = document.createElement("div");
+    postCard.className = "database-post-card";
+
+    postCard.innerHTML = `
+      <h3></h3>
+      <p></p>
+    `;
+
+    postCard.querySelector("h3").textContent = post.title;
+    postCard.querySelector("p").textContent = post.description || "";
+
+    postsContainer.appendChild(postCard);
+  });
+}
 loadPosts();
