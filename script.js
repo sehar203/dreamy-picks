@@ -248,7 +248,7 @@ console.log("Dreamy Picks connected to Supabase ♡");
 // TEST SUPABASE CONNECTION
 async function testSupabase() {
   const { data, error } = await supabaseClient
-    .from("posts")
+    .from("post")
     .select("id")
     .limit(1);
 
@@ -272,7 +272,7 @@ async function loadPosts() {
   postsContainer.innerHTML = "<p>Loading posts...</p>";
 
   const { data, error } = await supabaseClient
-    .from("posts")
+    .from("posts)
     .select("*")
     .order("created_at", { ascending: false });
 
