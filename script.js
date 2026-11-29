@@ -132,7 +132,8 @@ if (counter) {
 }
 // Dreamy Picks QR Code & Sharing
 
-const shareURL = window.location.href;
+const shareURL = "https://sehar203.github.io/dreamy-picks/";
+
 const linkInput = document.getElementById("websiteLink");
 const qrBox = document.getElementById("qrCode");
 
@@ -141,15 +142,20 @@ if (linkInput) {
 }
 
 if (qrBox) {
-  const qrImage = document.createElement("img");
+  qrBox.innerHTML = "";
 
+  const qrImage = document.createElement("img");
   qrImage.alt = "Dreamy Picks QR Code";
   qrImage.width = 200;
   qrImage.height = 200;
+  qrImage.style.display = "block";
+  qrImage.style.margin = "auto";
 
-  qrImage.src =
-    "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" +
-    encodeURIComponent(shareURL);
+  qrImage.src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(shareURL);
+
+  qrImage.onerror = function () {
+    qrBox.textContent = "QR code could not load. Please check your internet.";
+  };
 
   qrBox.appendChild(qrImage);
 }
