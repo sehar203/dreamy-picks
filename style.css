@@ -993,3 +993,61 @@ footer {
   color: #999;
   margin-top: 20px;
 }
+/* SIGN UP SECTION */
+.signup-section {
+  padding: 80px 20px;
+  background: #fff7fb;
+  text-align: center;
+}
+
+.signup-box {
+  max-width: 420px;
+  margin: auto;
+  padding: 40px 30px;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 12px 40px rgba(180, 120, 160, 0.12);
+}
+
+.signup-box h2 {
+  font-size: 34px;
+  color: #352738;
+  margin: 15px 0;
+}
+
+.signup-box h2 span {
+  color: #c77da7;
+}
+
+.signup-box > p {
+  color: #777;
+  margin-bottom: 25px;
+}
+
+#signupForm {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#signupForm input,
+#signupForm select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ead8e5;
+  border-radius: 12px;
+  background: #fffafd;
+  font-size: 15px;
+}
+
+#signupForm button {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+}
+
+.signup-note {
+  font-size: 12px;
+  color: #999;
+  margin-top: 20px;
+}
