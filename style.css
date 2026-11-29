@@ -848,3 +848,84 @@ footer {
     flex-direction: column;
   }
 }
+/* Dreamy Picks - QR Share Section */
+
+.share-section {
+  text-align: center;
+  padding: 80px 20px;
+  background: #fff8fc;
+}
+
+.share-section h2 {
+  font-size: 38px;
+  margin: 15px 0;
+  color: #302432;
+}
+
+.share-section h2 span {
+  color: #c77da7;
+}
+
+.share-section > p {
+  color: #777;
+  margin-bottom: 30px;
+}
+
+.qr-card {
+  background: white;
+  display: inline-block;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px rgba(190, 130, 165, 0.12);
+  margin: 20px auto;
+}
+
+#qrCode img {
+  max-width: 200px;
+  height: auto;
+}
+
+.qr-card p {
+  color: #9b7390;
+  margin-top: 15px;
+}
+
+.share-link-box {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  max-width: 450px;
+  margin: 20px auto;
+}
+
+.share-link-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #ead6e4;
+  border-radius: 10px;
+}
+
+.share-link-box button {
+  background: #c77da7;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.share-section .primary-btn {
+  border: none;
+  cursor: pointer;
+}
+
+@media (max-width: 500px) {
+  .share-section h2 {
+    font-size: 29px;
+  }
+
+  .share-link-box {
+    flex-direction: column;
+  }
+}
