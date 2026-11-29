@@ -272,7 +272,7 @@ async function loadPosts() {
   postsContainer.innerHTML = "<p>Loading posts...</p>";
 
   const { data, error } = await supabaseClient
-    .from("posts)
+    .from("post)
     .select("*")
     .order("created_at", { ascending: false });
 
