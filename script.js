@@ -245,3 +245,18 @@ const supabaseClient = supabase.createClient(
 );
 
 console.log("Dreamy Picks connected to Supabase ♡");
+// TEST SUPABASE CONNECTION
+async function testSupabase() {
+  const { data, error } = await supabaseClient
+    .from("posts")
+    .select("id")
+    .limit(1);
+
+  if (error) {
+    console.log("Connection error:", error.message);
+  } else {
+    console.log("Dreamy Picks database connected successfully ♡");
+  }
+}
+
+testSupabase();
