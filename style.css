@@ -1148,3 +1148,67 @@ footer {
     font-size: 30px;
   }
 }
+/* ANALYTICS SECTION */
+
+.analytics-section {
+  padding: 80px 7%;
+  background: #fdf6fa;
+}
+
+.analytics-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.analytics-heading h2 {
+  font-size: 36px;
+  color: #352738;
+  margin: 15px 0;
+}
+
+.analytics-heading h2 span {
+  color: #c77da7;
+}
+
+.analytics-heading p {
+  color: #888;
+}
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.analytics-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  border: 1px solid #f0dce9;
+  box-shadow: 0 10px 30px rgba(180, 120, 160, 0.08);
+}
+
+.analytics-card h3 {
+  color: #8f5278;
+}
+
+.analytics-card p {
+  font-size: 38px;
+  font-weight: bold;
+  color: #c77da7;
+  margin: 15px 0;
+}
+
+.analytics-card span {
+  color: #888;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}
