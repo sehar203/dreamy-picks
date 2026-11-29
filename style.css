@@ -1212,3 +1212,67 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+/* CREATE POST SECTION */
+
+.create-post-section {
+  padding: 80px 20px;
+  background: #fff8fc;
+}
+
+.create-post-box {
+  max-width: 550px;
+  margin: auto;
+  padding: 40px 30px;
+  background: #ffffff;
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(180, 120, 160, 0.12);
+}
+
+.create-post-box h2 {
+  font-size: 36px;
+  color: #352738;
+  margin: 15px 0;
+}
+
+.create-post-box h2 span {
+  color: #c77da7;
+}
+
+.create-post-box p {
+  color: #888;
+  margin-bottom: 25px;
+}
+
+#postForm {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#postForm input,
+#postForm textarea {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #ead8e5;
+  border-radius: 12px;
+  background: #fffafd;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+#postForm textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+#postForm button {
+  border: none;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .create-post-box h2 {
+    font-size: 30px;
+  }
+}
