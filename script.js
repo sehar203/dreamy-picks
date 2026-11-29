@@ -260,3 +260,19 @@ async function testSupabase() {
 }
 
 testSupabase();
+// LOAD POSTS FROM SUPABASE
+async function loadPosts() {
+  const { data, error } = await supabaseClient
+    .from("posts")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.log("Posts loading error:", error.message);
+    return;
+  }
+
+  console.log("Posts from database:", data);
+}
+
+loadPosts();
