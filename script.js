@@ -262,36 +262,92 @@ async function testSupabase() {
 testSupabase();
 // LOAD POSTS FROM SUPABASE
 async function loadPosts() {
+  const postsContainer = document.getElementById("databasePosts");
+
+  if (!postsContainer) {
+    console.log("Posts container not found!");
+    return;
+  }
+
+  postsContainer.innerHTML = "<p>Loading posts...</p>";
+
   const { data, error } = await supabaseClient
     .from("posts")
     .select("*")
     .order("created_at", { ascending: false });
 
   if (error) {
-    console.log("Posts loading error:", error.message);
+    postsContainer.textContent = "Error: " + error.message;
+    console.log(error);
     return;
   }
 
-  console.log("Posts from database:", data);
-}
-const postsContainer = document.getElementById("databasePosts");
-
-if (postsContainer) {
   postsContainer.innerHTML = "";
 
+  if (data.length === 0) {
+    postsContainer.innerHTML = "<p>No posts available yet.</p>";
+    return;
+  }
+
   data.forEach(post => {
-    const postCard = document.createElement("div");
-    postCard.className = "database-post-card";
+    const card = document.createElement("div");
+    card.className = "database-post-card";
 
-    postCard.innerHTML = `
-      <h3></h3>
-      <p></p>
-    `;
+    const title = document.createElement("h3");
+    title.textContent = post.title;
 
-    postCard.querySelector("h3").textContent = post.title;
-    postCard.querySelector("p").textContent = post.description || "";
+    const description = document.createElement("p");
+    description.textContent = post.description || "";
 
-    postsContainer.appendChild(postCard);
+    card.appendChild(title);
+    card.appendChild(description);
+    postsContainer.appendChild(card);
   });
 }
+
+loadPosts();// LOAD POSTS FROM SUPABASE
+async function loadPosts() {
+  const postsContainer = document.getElementById("databasePosts");
+
+  if (!postsContainer) {
+    console.log("Posts container not found!");
+    return;
+  }
+
+  postsContainer.innerHTML = "<p>Loading posts...</p>";
+
+  const { data, error } = await supabaseClient
+    .from("posts")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    postsContainer.textContent = "Error: " + error.message;
+    console.log(error);
+    return;
+  }
+
+  postsContainer.innerHTML = "";
+
+  if (data.length === 0) {
+    postsContainer.innerHTML = "<p>No posts available yet.</p>";
+    return;
+  }
+
+  data.forEach(post => {
+    const card = document.createElement("div");
+    card.className = "database-post-card";
+
+    const title = document.createElement("h3");
+    title.textContent = post.title;
+
+    const description = document.createElement("p");
+    description.textContent = post.description || "";
+
+    card.appendChild(title);
+    card.appendChild(description);
+    postsContainer.appendChild(card);
+  });
+}
+
 loadPosts();
