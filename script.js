@@ -1,308 +1,506 @@
-// Dreamy Picks - Website functionality
 
-document.addEventListener("DOMContentLoaded", function () {
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  // Smooth scrolling
-  document.querySelectorAll('a[href^="#"]').forEach(function(link) {
-    link.addEventListener("click", function(event) {
-      const target = document.querySelector(this.getAttribute("href"));
+  <title>Dreamy Picks | Creator Community</title>
 
-      if (target) {
-        event.preventDefault();
-        target.scrollIntoView({
-          behavior: "smooth"
-        });
-      }
-    });
-  });
+  <meta name="description" content="Discover creators, share inspiration, explore products and grow your creative community.">
 
-  // Welcome message
-  console.log("Welcome to Dreamy Picks ♡");
+  <link rel="stylesheet" href="style.css">
 
-});
-// Dreamy Picks Search
-const searchInput = document.getElementById("searchInput");
-const searchBtn = document.getElementById("searchBtn");
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-if (searchBtn && searchInput) {
-  searchBtn.addEventListener("click", function () {
-    const query = searchInput.value.trim().toLowerCase();
+</head>
 
-    if (query === "") {
-      alert("Please type something to search ♡");
-      return;
-    }
+<body>
 
-    const posts = document.querySelectorAll(".post");
+<!-- ANNOUNCEMENT -->
+<div class="announcement">
+  ✦ Welcome to Dreamy Picks — Discover. Create. Inspire. ✦
+</div>
 
-    posts.forEach(function (post) {
-      const text = post.innerText.toLowerCase();
-      post.style.display = text.includes(query) ? "" : "none";
-    });
+<!-- NAVBAR -->
+<header class="navbar">
 
-    const found = Array.from(posts).some(function (post) {
-      return post.style.display !== "none";
-    });
+  <a href="#home" class="logo">
+    Dreamy<span>Picks.</span>
+  </a>
 
-    if (!found) {
-      alert("No discoveries found. Try Fashion, Beauty or Lifestyle!");
-    }
-  });
-}
-// Dreamy Picks Category Filter
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#discover">Discover</a>
+    <a href="#creators">Creators</a>
+    <a href="#about">About</a>
+  </nav>
 
-const categories = document.querySelectorAll(".category");
+  <div class="nav-buttons">
+    <button id="loginOpen" class="login-btn">Log in</button>
+    <button id="signupOpen" class="primary-btn">Join Us ↗</button>
+  </div>
 
-categories.forEach(function(category) {
-  category.addEventListener("click", function(event) {
-    const selected = this.querySelector("h3").innerText;
-    const posts = document.querySelectorAll(".post");
+  <button class="menu-toggle" id="menuToggle">☰</button>
 
-    posts.forEach(function(post) {
-      const text = post.innerText.toLowerCase();
-      const choice = selected.toLowerCase();
+</header>
 
-      if (text.includes(choice) || choice === "lifestyle") {
-        post.style.display = "";
-      } else {
-        post.style.display = "none";
-      }
-    });
 
-    document.getElementById("creators").scrollIntoView({
-      behavior: "smooth"
-    });
-  });
-});
-// Dreamy Picks - Publish Posts
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home">Home</a>
+  <a href="#discover">Discover</a>
+  <a href="#creators">Creators</a>
+  <a href="#about">About</a>
+  <a href="#dashboard">Dashboard</a>
+</div>
 
-const publishButton = document.getElementById("publishPost");
 
-if (publishButton) {
-  publishButton.addEventListener("click", function () {
+<!-- HERO SECTION -->
+<section class="hero" id="home">
 
-    const title = document.getElementById("postTitle").value.trim();
-    const category = document.getElementById("postCategory").value;
-    const description = document.getElementById("postDescription").value.trim();
-    const link = document.getElementById("postLink").value.trim();
+  <div class="hero-content">
 
-    if (!title || !description) {
-      alert("Please add a title and description first ♡");
-      return;
-    }
+    <span class="small-tag">✦ YOUR CREATIVE WORLD ✦</span>
 
-    const post = document.createElement("article");
-    post.className = "post published-post";
+    <h1>
+      Discover Your
+      <span>Creative</span>
+      Universe.
+    </h1>
 
-    post.innerHTML = `
-      <div class="post-info">
-        <span>${category.toUpperCase()}</span>
-        <h3></h3>
-        <p></p>
-        <a class="post-link" target="_blank" rel="noopener">Explore link ↗</a>
+    <p>
+      Explore inspiration, share your creativity,
+      connect with talented creators and build
+      your own digital journey with Dreamy Picks.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#discover" class="primary-btn">Explore Now ↗</a>
+      <a href="#about" class="outline-btn">Learn More</a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <h3>Creative</h3>
+        <p>Community</p>
       </div>
-    `;
 
-    post.querySelector("h3").textContent = title;
-    post.querySelector("p").textContent = description;
+      <div>
+        <h3>Unlimited</h3>
+        <p>Inspiration</p>
+      </div>
 
-    const postLink = post.querySelector(".post-link");
+      <div>
+        <h3>Your</h3>
+        <p>Journey</p>
+      </div>
+    </div>
 
-    if (link && /^https?:\/\//i.test(link)) {
-      postLink.href = link;
-    } else {
-      postLink.style.display = "none";
-    }
+  </div>
 
-    document.getElementById("publishedPosts").prepend(post);
-// Update creator dashboard counter
-const totalPosts = document.querySelectorAll("#publishedPosts .published-post").length;
+  <div class="hero-image">
+    <div class="image-card">
+      <span>✦ DREAM BIG ✦</span>
+      <h2>Create Your<br>Own Story.</h2>
+      <p>Inspire the world ♡</p>
+    </div>
+  </div>
 
-const counter = document.getElementById("totalPosts");
+</section>
 
-if (counter) {
-  counter.textContent = totalPosts;
-}
-    document.getElementById("postTitle").value = "";
-    document.getElementById("postDescription").value = "";
-    document.getElementById("postLink").value = "";
 
-    alert("Your post has been published! ♡");
-  });
-}
-// Dreamy Picks QR Code & Sharing
+<!-- DISCOVERY -->
+<section class="section" id="discover">
 
-const shareURL = "https://sehar203.github.io/dreamy-picks/";
+  <div class="section-heading">
+    <span>EXPLORE THE WORLD</span>
+    <h2>Discover <span>Inspiration</span></h2>
+    <p>Find ideas, creativity and beautiful inspiration.</p>
+  </div>
 
-const linkInput = document.getElementById("websiteLink");
-const qrBox = document.getElementById("qrCode");
+  <div class="discovery-grid">
 
-if (linkInput) {
-  linkInput.value = shareURL;
-}
+    <div class="discovery-card">
+      <div class="card-icon">♡</div>
+      <h3>Fashion & Style</h3>
+      <p>Explore fashion inspiration and creative styles.</p>
+      <a href="#posts">Explore Now ↗</a>
+    </div>
 
-if (qrBox) {
-  qrBox.innerHTML = "";
+    <div class="discovery-card">
+      <div class="card-icon">✦</div>
+      <h3>Creative Ideas</h3>
+      <p>Discover fresh ideas and creative inspiration.</p>
+      <a href="#posts">Explore Now ↗</a>
+    </div>
 
-  const qrImage = document.createElement("img");
-  qrImage.alt = "Dreamy Picks QR Code";
-  qrImage.width = 200;
-  qrImage.height = 200;
-  qrImage.style.display = "block";
-  qrImage.style.margin = "auto";
+    <div class="discovery-card">
+      <div class="card-icon">✧</div>
+      <h3>Digital Creators</h3>
+      <p>Connect with people who love creating.</p>
+      <a href="#creators">Meet Creators ↗</a>
+    </div>
 
-  qrImage.src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(shareURL);
+  </div>
 
-  qrImage.onerror = function () {
-    qrBox.textContent = "QR code could not load. Please check your internet.";
-  };
+</section>
 
-  qrBox.appendChild(qrImage);
-}
 
-// Copy website link
-const copyButton = document.getElementById("copyLink");
+<!-- CREATORS -->
+<section class="section creators-section" id="creators">
 
-if (copyButton && linkInput) {
-  copyButton.addEventListener("click", async function () {
-    try {
-      await navigator.clipboard.writeText(linkInput.value);
-      alert("Website link copied! ♡");
-    } catch (error) {
-      linkInput.select();
-      document.execCommand("copy");
-      alert("Link copied! ♡");
-    }
-  });
-}
+  <div class="section-heading">
+    <span>OUR COMMUNITY</span>
+    <h2>Meet The <span>Creators</span></h2>
+    <p>A place where every creative idea matters.</p>
+  </div>
 
-// Share website
-const shareButton = document.getElementById("shareWebsite");
+  <div class="creator-grid">
 
-if (shareButton) {
-  shareButton.addEventListener("click", async function () {
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: "Dreamy Picks",
-          text: "Discover Dreamy Picks ♡",
-          url: shareURL
-        });
-      } catch (error) {
-        // Sharing cancelled
-      }
-    } else {
-      alert("Please copy the website link to share it.");
-    }
-  });
-}
-// Dreamy Picks Login Demo
-const loginForm = document.getElementById("loginForm");
+    <div class="creator-card">
+      <div class="creator-avatar">✿</div>
+      <h3>Creative Minds</h3>
+      <p>Share your imagination.</p>
+    </div>
 
-if (loginForm) {
-  loginForm.addEventListener("submit", function(event) {
-    event.preventDefault();
-    alert("Welcome to Dreamy Picks ♡ Login demo is working!");
-    loginForm.reset();
-  });
-}
-// Dreamy Picks Sign Up Demo
-const signupForm = document.getElementById("signupForm");
+    <div class="creator-card">
+      <div class="creator-avatar">♡</div>
+      <h3>Dream Makers</h3>
+      <p>Turn ideas into content.</p>
+    </div>
 
-if (signupForm) {
-  signupForm.addEventListener("submit", function(event) {
-    event.preventDefault();
+    <div class="creator-card">
+      <div class="creator-avatar">✦</div>
+      <h3>Digital Artists</h3>
+      <p>Inspire through creativity.</p>
+    </div>
 
-    alert("Welcome to Dreamy Picks ♡ Profile demo is working!");
+  </div>
 
-    signupForm.reset();
-  });
-}
-// CREATE POST DEMO
+</section>
 
-const postForm = document.getElementById("postForm");
 
-if (postForm) {
-  postForm.addEventListener("submit", function(event) {
-    event.preventDefault();
+<!-- POSTS -->
+<section class="section" id="posts">
 
-    const title = document.getElementById("postTitle").value;
-    const description = document.getElementById("postDescription").value;
+  <div class="section-heading">
+    <span>COMMUNITY POSTS</span>
+    <h2>Latest <span>Inspiration</span></h2>
+    <p>Explore and share your creative moments.</p>
+  </div>
 
-    alert("Your post is ready: " + title + " ♡");
+  <div class="posts-toolbar">
+    <input type="search" id="searchPosts"
+      placeholder="Search posts and creators...">
 
-    postForm.reset();
-  });
-}
-// SUPABASE CONNECTION
+    <button class="primary-btn" id="showPostForm">
+      + Create Post
+    </button>
+  </div>
 
-const SUPABASE_URL = "https://nhgbitpdcrfbsnnkgpmp.supabase.co";
-const SUPABASE_KEY = sb_publishable_XYRXGEZY5oYWFghMZ84iZA_2HcItzb_
+  <div class="post-form" id="postForm">
 
-const supabaseClient = supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+    <h3>Create Your Post ♡</h3>
 
-console.log("Dreamy Picks connected to Supabase ♡");
-// TEST SUPABASE CONNECTION
-async function testSupabase() {
-  const { data, error } = await supabaseClient
-    .from("post")
-    .select("id")
-    .limit(1);
+    <form id="createPostForm">
 
-  if (error) {
-    console.log("Connection error:", error.message);
-  } else {
-    console.log("Dreamy Picks database connected successfully ♡");
-  }
-}
+      <input type="text" id="postTitle"
+        placeholder="Post title" required>
 
-testSupabase();
-// LOAD POSTS FROM SUPABASE
-async function loadPosts() {
-  const postsContainer = document.getElementById("databasePosts");
+      <textarea id="postDescription"
+        placeholder="Write something creative..."
+        required></textarea>
 
-  if (!postsContainer) {
-    console.log("Posts container not found!");
-    return;
-  }
+      <input type="text" id="postCategory"
+        placeholder="Category (Fashion, Art, Ideas...)">
 
-  postsContainer.innerHTML = "<p>Loading posts...</p>";
+      <input type="file" id="postImage"
+        accept="image/*">
 
-  const { data, error } = await supabaseClient
-    .from("post)
-    .select("*")
-    .order("created_at", { ascending: false });
+      <button type="submit" class="primary-btn">
+        Publish Post ↗
+      </button>
 
-  if (error) {
-    postsContainer.textContent = "Error: " + error.message;
-    console.log(error);
-    return;
-  }
+    </form>
 
-  postsContainer.innerHTML = "";
+  </div>
 
-  if (data.length === 0) {
-    postsContainer.innerHTML = "<p>No posts available yet.</p>";
-    return;
-  }
+  <div class="posts-grid" id="postsContainer">
 
-  data.forEach(post => {
-    const card = document.createElement("div");
-    card.className = "database-post-card";
+    <div class="empty-posts">
+      <span>✧</span>
+      <h3>Your inspiration starts here.</h3>
+      <p>Be the first to share something creative!</p>
+    </div>
 
-    const title = document.createElement("h3");
-    title.textContent = post.title;
+  </div>
 
-    const description = document.createElement("p");
-    description.textContent = post.description || "";
+</section>
 
-    card.appendChild(title);
-    card.appendChild(description);
-    postsContainer.appendChild(card);
-  });
-}
 
-loadPosts();// LOAD POSTS FROM SUPABASE
+<!-- DASHBOARD -->
+<section class="section dashboard-section" id="dashboard">
+
+  <div class="section-heading">
+    <span>YOUR CREATIVE SPACE</span>
+    <h2>Creator <span>Dashboard</span></h2>
+    <p>Manage your profile and explore your journey.</p>
+  </div>
+
+  <div class="dashboard-grid">
+
+    <div class="dashboard-card">
+      <span>PROFILE</span>
+      <h3>My Account</h3>
+      <p>View and manage your creator profile.</p>
+      <button id="profileButton">My Profile ↗</button>
+    </div>
+
+    <div class="dashboard-card">
+      <span>CONTENT</span>
+      <h3>My Posts</h3>
+      <p>Manage your creative publications.</p>
+      <a href="#posts">View Posts ↗</a>
+    </div>
+
+    <div class="dashboard-card">
+      <span>ANALYTICS</span>
+      <h3>My Activity</h3>
+      <p>Track your content and community activity.</p>
+      <button id="activityButton">View Activity ↗</button>
+    </div>
+
+    <div class="dashboard-card">
+      <span>CREATOR EARNINGS</span>
+      <h3>Earning Center</h3>
+      <p>Explore future creator earning opportunities.</p>
+      <button id="earningButton">Explore Earnings ↗</button>
+    </div>
+
+  </div>
+
+  <div class="earning-panel" id="earningPanel">
+    <h3>Creator Earning Center ✦</h3>
+    <p>
+      Discover potential creator opportunities,
+      collaborations and future monetization features.
+    </p>
+    <p class="earning-note">
+      Earnings are not guaranteed. Monetization requires
+      eligibility and an approved payment system.
+    </p>
+  </div>
+
+</section>
+
+
+<!-- QR & SHARE -->
+<section class="section qr-section" id="share">
+
+  <div class="section-heading">
+    <span>SHARE YOUR WORLD</span>
+    <h2>Your Personal <span>Share Link</span></h2>
+    <p>Share Dreamy Picks with your friends and community.</p>
+  </div>
+
+  <div class="qr-card">
+
+    <div id="qrcode">
+      <span>✧</span>
+      <p>QR Code will appear here</p>
+    </div>
+
+    <div class="share-content">
+      <h3>Share Dreamy Picks ♡</h3>
+      <p>Invite people to discover your creative world.</p>
+
+      <input type="text" id="shareLink"
+        value="Website link will appear after publishing"
+        readonly>
+
+      <button class="primary-btn" id="copyLink">
+        Copy Website Link
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ABOUT -->
+<section class="section about-section" id="about">
+
+  <div class="section-heading">
+    <span>OUR STORY</span>
+    <h2>About <span>Dreamy Picks</span></h2>
+  </div>
+
+  <div class="about-content">
+
+    <h3>Where Creativity Meets Opportunity.</h3>
+
+    <p>
+      Dreamy Picks is a creative community designed
+      for people who love inspiration, digital content,
+      fashion, ideas and connecting with creators.
+    </p>
+
+    <p>
+      Our vision is to create a welcoming platform
+      where creators can express themselves,
+      discover opportunities and grow together.
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+
+  <h2>Stay Inspired ♡</h2>
+
+  <p>Be part of our creative community.</p>
+
+  <form id="newsletterForm">
+    <input type="email" id="newsletterEmail"
+      placeholder="Enter your email" required>
+
+    <button type="submit">Join Us ↗</button>
+  </form>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+  <a href="#home" class="logo">
+    Dreamy<span>Picks.</span>
+  </a>
+
+  <p>Discover. Create. Inspire.</p>
+
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#discover">Discover</a>
+    <a href="#creators">Creators</a>
+    <a href="#about">About</a>
+    <a href="#share">Share</a>
+  </div>
+
+  <p class="copyright">
+    © 2026 Dreamy Picks. All rights reserved.
+  </p>
+
+</footer>
+
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+
+  <div class="modal-content">
+
+    <button class="close-modal" data-close="loginModal">×</button>
+
+    <h2>Welcome Back ♡</h2>
+    <p>Log in to your account.</p>
+
+    <form id="loginForm">
+
+      <input type="email" id="loginEmail"
+        placeholder="Email address" required>
+
+      <input type="password" id="loginPassword"
+        placeholder="Password" required>
+
+      <button type="submit" class="primary-btn">
+        Log In ↗
+      </button>
+
+    </form>
+
+    <p class="switch-modal">
+      New here?
+      <button id="switchToSignup">Create Account</button>
+    </p>
+
+  </div>
+
+</div>
+
+
+<!-- SIGNUP MODAL -->
+<div class="modal" id="signupModal">
+
+  <div class="modal-content">
+
+    <button class="close-modal" data-close="signupModal">×</button>
+
+    <h2>Join Dreamy Picks ✦</h2>
+    <p>Create your creator account.</p>
+
+    <form id="signupForm">
+
+      <input type="text" id="signupName"
+        placeholder="Your full name" required>
+
+      <input type="email" id="signupEmail"
+        placeholder="Email address" required>
+
+      <input type="password" id="signupPassword"
+        placeholder="Create password" minlength="8" required>
+
+      <button type="submit" class="primary-btn">
+        Create Account ↗
+      </button>
+
+    </form>
+
+    <p class="switch-modal">
+      Already a member?
+      <button id="switchToLogin">Log In</button>
+    </p>
+
+  </div>
+
+</div>
+
+
+<!-- PROFILE MODAL -->
+<div class="modal" id="profileModal">
+
+  <div class="modal-content">
+
+    <button class="close-modal" data-close="profileModal">×</button>
+
+    <h2>My Profile ♡</h2>
+
+    <div id="profileDetails">
+      <p>Please log in to view your profile.</p>
+    </div>
+
+    <button id="logoutButton" class="outline-btn">
+      Log Out
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- NOTIFICATION -->
+<div id="notification" class="notification"></div>
+
+
+<!-- SCRIPTS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
